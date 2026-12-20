@@ -1,0 +1,83 @@
+ORTHODOX RADIO CAST — QUICK START
+
+START THE APP
+
+1. Extract the complete Orthodox-Radio-Cast-Windows.zip into a folder.
+2. Keep the files together, including NAudio.dll and the tools and licenses folders.
+3. Double-click OrthodoxRadioCast.exe. Start-Orthodox-Radio-Cast.cmd does the same.
+
+The mixer, MP3 encoder, and listener server are included. You do not need to
+download or run Mixxx, Icecast, or FFmpeg separately.
+
+ADD MUSIC
+
+Click ADD MUSIC or drag songs onto the window. Supported formats are MP3, WAV,
+WMA, AAC, M4A, and AIFF. The app remembers the song paths on this computer.
+
+TWO DECKS
+
+1. Select a song in YOUR MUSIC and click LOAD SELECTED in Deck A or Deck B.
+2. Click APP / HEADPHONES to play through the selected Windows audio output.
+   Choose your headphones as the Windows output device for private preview.
+3. ON AIR sends that deck to listeners. APP / HEADPHONES controls local sound
+   separately: turn it on to hear the deck through your Windows output, or off
+   to mute it locally while it keeps broadcasting. Both decks can be on air at
+   once, and each deck's local sound can be switched independently.
+4. Click the timeline to jump to that point or drag the thumb. You can also
+   enter a time such as 0:34 and click JUMP. SET CUE saves the position;
+   RETURN jumps back to it. STOP resets the deck.
+5. Each deck has its own level slider. The four HOT CUES buttons on each deck
+   save a cue at the current position when first clicked; click that cue again
+   to jump back to it. Loading a new track clears that deck's hot cues.
+6. CROSSFADER A / B blends between the decks with a smooth equal-power fade.
+   Center plays both decks; moving left favors Deck A and moving right favors
+   Deck B. LOCAL MIX controls the combined sound on your computer, while
+   ON-AIR STREAM controls the level sent to listeners.
+
+AUTODJ AND MICROPHONE
+
+Click START AI DJ. It scans tracks for estimated tempo and loudness, chooses a
+compatible next song, then mixes it on the other deck over an 8–16 second
+eight-bar blend. Track matching and blend length adapt to the music.
+Add spots under ADVERTISEMENTS and choose an interval in minutes. Enable AI
+timing to vary each break around that interval and wait for a natural track
+boundary before playing an ad. Ads use a short blend and AI DJ returns to music afterward. STOP
+AI DJ ends playback. Click a deck's ON AIR button to switch to manual decks.
+
+Choose a microphone in MIC INPUT, then click MIC OFF AIR. Microphone level is
+independent. Choose the playback card or driver for local audio in APP OUTPUT;
+the selection is remembered. Headphones help prevent feedback. AUDIO EFFECTS opens the Bass,
+Mid, Treble, Audio Enhancer, and 3D Sound + Extra Bass controls.
+
+LISTEN TO THE STATION
+
+Click START SERVER, START AUTODJ, MIC OFF AIR, or a deck's ON AIR button to
+bring the listener server online. The listener page is at:
+
+    http://localhost:8000/
+
+It includes a music-reactive visualizer, player, current song, and M3U download
+and copy buttons. The app's COPY M3U URL button copies:
+
+    http://localhost:8000/radio.m3u
+
+To reach listeners outside your home, forward TCP port 8000 on your TP-Link
+router to this computer and allow inbound TCP 8000 in Windows Firewall. With a
+domain or DDNS address, listeners can use:
+
+    http://your-domain.example:8000/radio.mp3
+    http://your-domain.example:8000/radio.m3u
+
+The M3U route uses the host name from the request. The app does not change your
+router or firewall settings. Keep the computer awake while broadcasting.
+
+BUILD FROM SOURCE
+
+Open Orthodox-Radio-Cast.csproj in Visual Studio, or double-click
+Build-Orthodox-Radio-Cast.cmd on Windows with .NET Framework tools available.
+All source and required audio files are included in this folder.
+
+SETTINGS AND LICENSES
+
+Settings are stored under %LOCALAPPDATA%\OrthodoxRadioCast. Third-party notices
+and licenses are in THIRD-PARTY-NOTICES.txt and the licenses folder.

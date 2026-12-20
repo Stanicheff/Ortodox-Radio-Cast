@@ -1,0 +1,19 @@
+ORTHODOX RADIO CAST — THIRD-PARTY NOTICES
+
+NAudio 1.10.0
+The bundled NAudio.dll uses NAudio, a .NET audio library by Mark Heath and
+contributors. NAudio is licensed under the MIT License. The license text is
+included at licenses/NAudio-MIT.txt.
+Project: https://github.com/naudio/NAudio
+
+LAME 3.100
+The bundled tools/x64/libmp3lame.dll and tools/x86/libmp3lame.dll are the
+64-bit and 32-bit LAME MP3 encoder, version 3.100. LAME is licensed under the
+GNU Library General Public License, version 2. The full license text is in
+licenses/LAME-COPYING.txt, with the corresponding source archive at
+licenses/lame-3.100-source.tar.gz.
+Project: https://lame.sourceforge.io/
+Source archive mirror: https://download.videolan.org/pub/pub/contrib/lame/lame-3.100.tar.gz
+
+The mixer controls and HTTP streaming server are original Orthodox Radio Cast
+code. The application does not include or launch Mixxx, Icecast, or FFmpeg.
