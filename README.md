@@ -1,6 +1,8 @@
 # Ortodox-Radio-Cast AI DJ  
 # Orthodox Radio Cast AI DJ
 
+Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.rar
+
 **Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It includes two DJ decks, a local audio mixer, a built-in MP3 streaming server, and a listener page with a music-reactive visualizer.
 
 ## Features
