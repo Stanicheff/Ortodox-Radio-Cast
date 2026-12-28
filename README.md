@@ -1,6 +1,6 @@
 # Orthodox Radio Cast AI DJ
 
-**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It includes two DJ decks, a local audio mixer, a built-in MP3 streaming server, and a listener page with a music-reactive visualizer.
+**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control.
 
 ## Download
 
@@ -33,29 +33,72 @@ Full instructions, including AI DJ, sound effects, microphone, listener chat, mu
 
 ## Features
 
-- **Two independent decks** with local monitoring and on-air controls. Each deck can play locally, go on air, or do both.
-- **Crossfader and deck levels** for balancing the two decks in the local mix and listener stream.
-- **AI DJ mode** that estimates each track’s tempo and loudness, selects a compatible next track, and blends across decks with an adaptive 8–16 second transition.
-- **Ad breaks** from your own audio files, with a configurable interval and optional AI timing that varies the schedule and waits for a track boundary.
-- **Hot cues, seek controls, microphone input, and audio effects.**
-- **Selectable Windows playback device** for local monitoring.
-- **Built-in listener page** with an MP3 player, current track information, listener count, M3U playlist, and visualizer.
+### Four decks and mixer
 
-AI DJ uses local track analysis to guide selection and transitions; it does not require an online AI service.
+- **Four decks (A, B, C, D)**, each with play/pause and stop, timeline seek, quick jump to a time, SET CUE / GO TO CUE, four HOT CUES per deck, BPM display, key control, beat SYNC, ECHO and FILTER.
+- **Per-deck mixer strip**: level slider and three-band equalizer (LO, MID, HI) that steps through 0, +3, +6, -3 and -6 dB. Right-click a band to flatten it; RESET also clears the deck's EQ.
+- **CROSSFADER A / B** with a smooth equal-power blend, plus separate **LOCAL MIX** and **ON-AIR STREAM** output levels.
+- **Separate local and on-air control** for every deck: ON AIR sends that deck to listeners, APP / HEADPHONES controls what you hear on your Windows output (turn it off to keep broadcasting silently). Both decks can be on air at once, and ON AIR ALL puts the whole rig on air.
+- **Selectable Windows playback device** (APP OUTPUT) for local sound and headphone preview.
+- **Microphone input** with device selection (MIC INPUT), its own level (MIC LEVEL) and a MIC OFF AIR switch, independent of the music level.
+
+### AI DJ SPIRIT
+
+- **Automatic mixing** with no manual setup: once started, the AI DJ analyses the library in the background (beat grids and grid stability, musical key, loudness and energy, phrase structure, dynamics, drops, entry and outro cues) and looks ahead to prepare the next track.
+- **Smart selection** by tempo fit (including half/double-time), harmonic key compatibility, relative energy and recent play history.
+- **Uses all four decks**: the AI DJ rotates through decks A, B, C and D and prepares the next idle deck before the transition, so you can keep previewing other tracks on the remaining decks.
+- **Automated mix settings**: it chooses its own transition and mixing parameters for each mix (transition length, phrase length of 4, 8 or 16 bars, energy preference, tempo range up to ±6%, key lock, beat sync, bass handover, filter sweeps, echo tails, drop punches and gain trims) and adapts them to the material. Short tracks, distant keys, dense midrange or incompatible tempos get shorter, more conservative handovers.
+- **AI mixer EQ**: the AI DJ drives each deck's LO, MID and HI equalizer live during every transition (for example a bass and mid/high swap, a filter-and-EQ sweep, an echo send with a darker tail, or a low/high punch on a drop) and applies a gentle track-aware trim while a song plays alone. The EQ buttons show the AI DJ's live values read-only on its decks. Advertisements always stay flat and clean.
+- **Rules for hard material**: tracks with uncertain or drifting beats get short natural-speed handovers instead of forced beat sync, and the AI DJ avoids random mid-song drops.
+- **Ad breaks**: add spots under ADVERTISEMENTS. With AI AD ON the AI DJ plays ads after the chosen minimum/maximum number of songs and waits for a track boundary; turn AI AD off to use a fixed interval in minutes. Music fades out before an advertisement and the AI DJ returns to music afterwards. STOP AI DJ hands control back to the decks without cutting playback; a transition already in progress is allowed to finish.
+- **Runs locally**: the analysis is an estimate, not human musical judgment, so unusual rhythms, live recordings and changing tempos get conservative handovers. The first run re-analyses the library and caches the results. No online AI service is needed.
+
+### Master Sound Studio (EFFECTS)
+
+- **Live processing on both buses**: every change applies to local headphones and the on-air stream, with separate processing for each.
+- **AUTO - AI music calibration**: listens to the unprocessed audio separately for headphones and broadcast (and uses the AI DJ's cached track analysis) and gradually adapts gentle EQ corrections, restrained harmonics, mono-safe stereo width and light compression to the music. Already-compressed masters keep their dynamics, silence causes no noise boost, and tone calibration holds during AI DJ crossfades so it does not fight the deck bass handover. Works with manual deck playback too.
+- **6-band equalizer**: Sub 55 Hz, Bass 130 Hz, Body 350 Hz, Mid 1 kHz, Presence 2.6 kHz and Treble 6.5 kHz, each with up to 9 dB of boost or cut.
+- **Enhancement**: enable the enhancer, set its Master Amount, and adjust Harmonic Warmth, Vocal Clarity and Air / Sparkle independently.
+- **3D + Bass**: enable 3D sound and adjust Stereo Width, 3D Depth and Bass Punch. Width favours upper frequencies and narrows low-frequency stereo information; depth adds short stereo ambience while preserving the mono sum; Bass Punch adds low-frequency body and harmonics without a separate sub-bass oscillator.
+- **Dynamics**: stereo-linked broadcast compressor with selectable amount; peak protection always stays active.
+- **Presets**: Natural, Broadcast, Deep Bass, Wide Ambient, Vocal Clarity and Soft Listening. **BYPASS** compares the original sound without losing settings, **RESET FLAT** clears the processing, and **DONE** saves your changes for that station. Advertisements and the microphone use clean, conservative voice processing without stereo widening or bass enhancement. Effects never alter the song files.
+
+### Listener page, chat and uploads
+
+- **Built-in streaming server** on port 8000 by default: the listener page is at `http://localhost:8000/`, the M3U playlist at `/radio.m3u`. The PORT box next to STATION accepts any port from 1024 to 65535 and APPLY switches a running server immediately. COPY M3U URL copies `http://localhost:8000/radio.m3u`.
+- **Listener page**: music-reactive visualizer, START/STOP player with a large volume control, current song, listener count, M3U download and copy, live chat, song requests, a live poll, uploads and the YouTube converter.
+- **Live chat room**: between 10 and 50 friendly participants join and leave through the day and talk about Orthodox Christian faith, the Church, prayer, the Liturgy, icons, fasting, the saints, the feasts and everyday Christian life. Listeners join with a username, send messages, ask faith questions, share prayer requests and exchange Paschal and Orthodox greetings.
+- **Anti-spam cooldown**: after posting, every listener and every bot gets a random wait of 5 seconds to 2 minutes before posting again, and the chat shows how many seconds remain.
+- **Web-aware chat bots**: they look up current news (Orthodox Times, BBC News for world, tech and science/health, NME for music events and releases, BBC Sport, plus date-sorted Bing News and Google News for specific topics) and answer with how recent the story is, the source and a link. Ask "latest Orthodox Christian news", "any tech news?", "what music events are coming up?", "more news" or "tell me more". For general knowledge they use Wikipedia and DuckDuckGo, and for music they answer questions about the track on air or about a named song or artist (who sings it, who wrote it, what album it is from, what it is about). If the internet is unavailable they fall back to built-in answers. No API key is needed.
+- **Chat memory**: each listener's name, visit count, favourite topics, prayer requests, the last headline and news category they heard, and anything they ask a bot to remember are stored per station in a small local `chat-memory.tsv` file next to the ListenerUploads folder under `%LOCALAPPDATA%`. Returning listeners get a personal welcome, and follow-ups like "tell me more" or "more news" continue the previous subject.
+- **Song requests and live poll**: listeners use SEND REQUEST TO THE DJ to send requests straight to the booth and vote in the live poll set up in the app (LISTENER POLL & REQUESTS) or in the web admin page.
+- **Listener uploads**: listeners upload music to the station with UPLOAD SONG FOR THE DJ. New files appear in the app's UPLOADS tab for review; test them on a deck, then accept or delete them.
+- **YouTube to MP3 on the listener page**: a listener pastes a YouTube video link (youtube.com, youtu.be, music.youtube.com or Shorts) and presses CONVERT TO MP3 AND SEND TO THE DJ. The bundled `tools/x64/yt-dlp.exe` downloads the audio, converts it to a 192 kbps MP3 named after the video title and places it in the UPLOADS tab like a normal upload. Videos longer than 30 minutes, live streams and private or age-restricted videos are refused with a message. Needs internet access on the station PC and 64-bit Windows (the bundled yt-dlp.exe is 64-bit).
+- **Web admin remote control**: create a login in the app (CREATE WEB ADMIN LOGIN) and sign in at `http://localhost:8000/admin`. Station Control gives you remote control of Decks, AI DJ, Master Levels, the live poll, the admin password and the station state from any browser.
+- **Simple player for older devices**: Internet Explorer 11 on Windows 8/8.1, Windows Phone, Xbox, Surface Hub and HoloLens get a lightweight player with START and STOP buttons, large volume controls, now playing, listener count and M3U/direct MP3 links. Add `/lite` to use it in any browser, or `/?full=1` to force the full page.
+- **Multiple stations on one PC**: start the app again to run several stations from the same computer. Windows are titled "Orthodox Radio Cast", "Orthodox Radio Cast 2", "Orthodox Radio Cast 3" and so on; each station has its own songs, ads, settings, listener uploads, chat memory and web admin login, and starts on the next free port (8001, 8002, ...). Settings are stored under `%LOCALAPPDATA%\OrthodoxRadioCast`, `OrthodoxRadioCast-2`, `OrthodoxRadioCast-3` and so on.
 
 ## Quick start
 
 1. Download and extract the complete Windows zip (see [Download](#download)). Keep the executable, `NAudio.dll`, and the `tools` and `licenses` folders together.
 2. Run `OrthodoxRadioCast.exe` or `Start-Orthodox-Radio-Cast.cmd`.
 3. Add music, load tracks into the decks, then use **ON AIR** to broadcast and **APP / HEADPHONES** to control local monitoring.
-4. Click **AI DJ SPIRIT** to start automatic mixing. Add ad audio under ADVERTISEMENTS and set up AI AD if you want scheduled breaks.
-5. Open the listener page at `http://localhost:8000/`.
+4. Click **AI DJ SPIRIT** to start automatic mixing. Add ad audio under ADVERTISEMENTS and turn on AI AD if you want scheduled breaks.
+5. Click **EFFECTS** to open the Master Sound Studio and try **AUTO - AI music calibration** or a preset such as Broadcast.
+6. Click **START SERVER** and open the listener page at `http://localhost:8000/`.
 
-To make the station available outside your computer, configure your router and firewall to allow inbound TCP port 8000.
+To make the station available outside your computer, configure your router and firewall to allow inbound TCP port 8000 (or the port you chose). Keep the computer awake while broadcasting.
 
 ## Supported audio
 
 MP3, WAV, WMA, AAC, M4A, and AIFF.
+
+## Requirements
+
+- Windows 10 or Windows 11 (x64) for the portable zip and Microsoft Store package, or Windows 8 / Windows 8.1 desktop (x86 or x64) for the single-file EXE installer.
+- .NET Framework 4.5 or newer on Windows 8/8.1 (included with Windows 8 and 8.1).
+- Internet access on the station computer for the chat bots' news and web lookups and for the YouTube-to-MP3 converter; all other features work offline.
+- 64-bit Windows for YouTube-to-MP3 (the bundled yt-dlp.exe is 64-bit).
 
 ## Build from source
 
@@ -63,4 +106,4 @@ Open `Orthodox-Radio-Cast.csproj` in Visual Studio or run `Build-Orthodox-Radio-
 
 ## Third-party components
 
-The package includes NAudio and the LAME MP3 encoder. See `THIRD-PARTY-NOTICES.txt` and the `licenses` folder for notices and license texts.
+The package includes NAudio (MIT), the LAME MP3 encoder (LGPL 2) and yt-dlp (Unlicense). See `THIRD-PARTY-NOTICES.txt` and the `licenses` folder for notices and license texts.
