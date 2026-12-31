@@ -6,7 +6,7 @@
 
 ### Windows 10 and Windows 11
 
-**Version 1.2.5.0 (portable ZIP, 25 MB)**
+**Version 1.2.6.0 (portable ZIP, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 10 / 11](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip)**
 
@@ -19,7 +19,7 @@ The mixer, MP3 encoder, YouTube-to-MP3 tool and listener server are included. No
 
 ### Windows 8 and Windows 8.1
 
-**Version 1.2.5.0 (single-file EXE installer, 25 MB)**
+**Version 1.2.6.0 (single-file EXE installer, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 8 / 8.1](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe)**
 
@@ -42,6 +42,7 @@ Full instructions, including AI DJ, sound effects, microphone, listener chat, mu
 - **Separate local and on-air control** for every deck: ON AIR sends that deck to listeners, APP / HEADPHONES controls what you hear on your Windows output (turn it off to keep broadcasting silently). Both decks can be on air at once, and ON AIR ALL puts the whole rig on air.
 - **Selectable Windows playback device** (APP OUTPUT) for local sound and headphone preview.
 - **Microphone input** with device selection (MIC INPUT), its own level (MIC LEVEL) and a MIC OFF AIR switch, independent of the music level.
+- **Push to talk**: click PUSH TO TALK under MIC LEVEL and choose ALT, CTRL or SHIFT (or OFF for the MIC button only). Hold the key while the studio window is active and the microphone goes live; release the key and it stops. Switching to another window or minimizing also stops it. Push to talk never turns off a microphone started with the MIC button or the web admin page, and the chosen key is remembered.
 
 ### AI DJ SPIRIT
 
