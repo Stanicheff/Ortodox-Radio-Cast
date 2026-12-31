@@ -6,7 +6,7 @@
 
 ### Windows 10 and Windows 11
 
-**Version 1.2.10.0 (portable ZIP, 25 MB)**
+**Version 1.2.11.0 (portable ZIP, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 10 / 11](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip)**
 
@@ -19,7 +19,7 @@ The mixer, MP3 encoder, YouTube-to-MP3 tool and listener server are included. No
 
 ### Windows 8 and Windows 8.1
 
-**Version 1.2.10.0 (single-file EXE installer, 25 MB)**
+**Version 1.2.11.0 (single-file EXE installer, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 8 / 8.1](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe)**
 
@@ -78,7 +78,7 @@ Full instructions, including AI DJ, voice ads, sound effects, microphone, listen
 ### Listener page, chat and uploads
 
 - **Built-in streaming server** on port 8000 by default: the listener page is at `http://localhost:8000/`, the M3U playlist at `/radio.m3u`. The PORT box next to STATION accepts any port from 1024 to 65535 and APPLY switches a running server immediately. COPY M3U URL copies `http://localhost:8000/radio.m3u`.
-- **Ready for large audiences**: the server was rebuilt for big listener counts and stress-tested with 10,000 simultaneous listeners. Listener connections use almost no threads or memory, audio is fanned out to listeners by a small pool of background workers so the live encoder is never delayed, stalled connections are dropped automatically within seconds, the connection queue accepts bursts of thousands of listeners, and the listener page stops polling while its tab is hidden. Your real audience limit is your internet upload speed (about 128 kbps per listener).
+- **Ready for large audiences**: the server was rebuilt for big listener counts and stress-tested on one PC with over 85,000 simultaneous listeners; 50,000 listeners received the full 128 kbps stream (about 20 MB of server memory). Listener connections use almost no threads or memory, audio is fanned out to listeners by a small pool of background workers so the live encoder is never delayed, large audiences are served in bigger network packets (about one second of extra stream delay), stalled connections are dropped automatically within seconds, and the connection queue accepts bursts of thousands of listeners. The listener page is cached and gzip-compressed, connections stay alive between requests, and the page, chat and status polling slow down while a tab is hidden or the chat is quiet, so large web crowds do not load the server. Your real audience limit is your internet upload speed (about 128 kbps per listener: 1,000 listeners need about 160 Mbps, 50,000 about 6.4 Gbps); audiences in the hundreds of thousands or millions need relays or a CDN in front of the station.
 - **Listener page**: music-reactive visualizer, START/STOP player with a large volume control, current song, listener count, M3U download and copy, live chat, song requests, a live poll, uploads and the YouTube converter. When the AI DJ has planned the following song, the page shows **UP NEXT** under the current song, and **RECENTLY PLAYED** lists the songs heard earlier on both the full and the simple listener page.
 - **Live chat room**: between 10 and 50 friendly participants join and leave through the day and talk about Orthodox Christian faith, the Church, prayer, the Liturgy, icons, fasting, the saints, the feasts and everyday Christian life. Listeners join with a username, send messages, ask faith questions, share prayer requests and exchange Paschal and Orthodox greetings. When a listener's requested song comes on air, the room cheers them by name, and when a voted poll song comes on air, the room announces the poll winner with its votes.
 - **Anti-spam cooldown**: after posting, every listener and every bot gets a random wait of 5 seconds to 2 minutes before posting again, and the chat shows how many seconds remain.
