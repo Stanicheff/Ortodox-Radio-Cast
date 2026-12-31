@@ -1,12 +1,12 @@
 # Orthodox Radio Cast AI DJ
 
-**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control.
+**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server, live video broadcasting to YouTube and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control.
 
 ## Download
 
 ### Windows 10 and Windows 11
 
-**Version 1.2.13.0 (portable ZIP, 25 MB)**
+**Version 1.2.14.0 (portable ZIP, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 10 / 11](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip)**
 
@@ -15,11 +15,11 @@
 3. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The app is not code-signed, so Windows may warn once.
 4. If Windows Firewall asks when the listener server starts, allow access so listeners can reach your station (default port 8000).
 
-The mixer, MP3 encoder, YouTube-to-MP3 tool and listener server are included. No extra software is needed.
+The mixer, MP3 encoder, YouTube-to-MP3 tool, video broadcaster and listener server are included. No extra software is needed.
 
 ### Windows 8 and Windows 8.1
 
-**Version 1.2.13.0 (single-file EXE installer, 25 MB)**
+**Version 1.2.14.0 (single-file EXE installer, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 8 / 8.1](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe)**
 
@@ -29,7 +29,7 @@ Double-click the installer and click **INSTALL**. It needs no administrator righ
 
 The station computer hosts the listener page. On the station PC open `http://localhost:8000/`. On the same home network open `http://station-computer-ip:8000/` in any browser. Internet Explorer 11 and older devices get a simple player automatically; add `/lite` to the address for the simple player in any browser.
 
-Full instructions, including AI DJ, voice ads, sound effects, microphone, listener chat, multiple stations and the listener YouTube-to-MP3 panel, are in `Orthodox-Radio-Cast-Quick-Start.txt` inside the download.
+Full instructions, including AI DJ, voice ads, sound effects, microphone, video broadcast, listener chat, multiple stations and the listener YouTube-to-MP3 panel, are in `Orthodox-Radio-Cast-Quick-Start.txt` inside the download.
 
 ## Features
 
@@ -76,6 +76,13 @@ Full instructions, including AI DJ, voice ads, sound effects, microphone, listen
 - **Dynamics**: stereo-linked broadcast compressor with selectable amount; peak protection always stays active.
 - **Presets**: Natural, Broadcast, Deep Bass, Wide Ambient, Vocal Clarity and Soft Listening. **BYPASS** compares the original sound without losing settings, **RESET FLAT** clears the processing, and **DONE** saves your changes for that station. Advertisements and the microphone use clean, conservative voice processing without stereo widening or bass enhancement. Effects never alter the song files.
 
+### Video broadcast (VIDEO BROADCAST)
+
+- **Live video to YouTube or any RTMP service**: click **VIDEO BROADCAST**, check the RTMP server address (YouTube Live's `rtmp://a.rtmp.youtube.com/live2` is already filled in) and paste your stream key, then click START VIDEO. The button changes to STOP VIDEO and the status shows LIVE with the bitrate and running time. The stream key is saved in your station settings for next time.
+- **Sound-reactive visualizer**: the video shows the app logo and ORTHODOX RADIO CAST top left, an ON AIR badge top right, the name of your radio station, NOW PLAYING with the song on air, and a background in the style of the listener page (dark blue glow, gold rings and crosses). A 72-band equalizer follows the rhythm of the music with falling peak caps and a reflection, and twelve Orthodox crosses circle the central cross and ring, brightening, growing and moving faster on every beat.
+- **Built into the app**: the picture drawing, sound analysis, encoding and RTMP streaming are the app's own code; only the H.264 and AAC encoders built into Windows are used, so no OBS, ffmpeg or other software is needed.
+- **Light on resources**: automatic settings of 1280x720 at 15 frames per second, H.264 video and AAC stereo audio at 128 kbps, about 1.2 Mbps upload. The broadcast uses about 40% of one CPU core and about 37 MB of memory, and nothing is recorded to disk.
+
 ### Listener page, chat and uploads
 
 - **Built-in streaming server** on port 8000 by default: the listener page is at `http://localhost:8000/`, the M3U playlist at `/radio.m3u`. The PORT box next to STATION accepts any port from 1024 to 65535 and APPLY switches a running server immediately. COPY M3U URL copies `http://localhost:8000/radio.m3u`.
@@ -111,7 +118,7 @@ MP3, WAV, WMA, AAC, M4A, and AIFF.
 
 - Windows 10 or Windows 11 (x64) for the portable zip and Microsoft Store package, or Windows 8 / Windows 8.1 desktop (x86 or x64) for the single-file EXE installer.
 - .NET Framework 4.5 or newer on Windows 8/8.1 (included with Windows 8 and 8.1).
-- Internet access on the station computer for the chat bots' news and web lookups and for the YouTube-to-MP3 converter; all other features work offline.
+- Internet access on the station computer for the chat bots' news and web lookups, the YouTube-to-MP3 converter and the live video broadcast; all other features work offline.
 - 64-bit Windows for YouTube-to-MP3 (the bundled yt-dlp.exe is 64-bit).
 
 ## Build from source
