@@ -1,12 +1,12 @@
 # Orthodox Radio Cast AI DJ
 
-**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server, live video broadcasting to YouTube and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control.
+**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server, live video broadcasting to YouTube with sound-reactive visuals and Bible verses, and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control.
 
 ## Download
 
 ### Windows 10 and Windows 11
 
-**Version 1.2.14.0 (portable ZIP, 25 MB)**
+**Version 1.2.15.0 (portable ZIP, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 10 / 11](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip)**
 
@@ -19,7 +19,7 @@ The mixer, MP3 encoder, YouTube-to-MP3 tool, video broadcaster and listener serv
 
 ### Windows 8 and Windows 8.1
 
-**Version 1.2.14.0 (single-file EXE installer, 25 MB)**
+**Version 1.2.15.0 (single-file EXE installer, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 8 / 8.1](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe)**
 
@@ -80,6 +80,7 @@ Full instructions, including AI DJ, voice ads, sound effects, microphone, video 
 
 - **Live video to YouTube or any RTMP service**: click **VIDEO BROADCAST**, check the RTMP server address (YouTube Live's `rtmp://a.rtmp.youtube.com/live2` is already filled in) and paste your stream key, then click START VIDEO. The button changes to STOP VIDEO and the status shows LIVE with the bitrate and running time. The stream key is saved in your station settings for next time.
 - **Sound-reactive visualizer**: the video shows the app logo and ORTHODOX RADIO CAST top left, an ON AIR badge top right, the name of your radio station, NOW PLAYING with the song on air, and a background in the style of the listener page (dark blue glow, gold rings and crosses). A 72-band equalizer follows the rhythm of the music with falling peak caps and a reflection, and twelve Orthodox crosses circle the central cross and ring, brightening, growing and moving faster on every beat.
+- **Bible verses in the video**: gold verse text with its reference (for example PSALM 23:1) appears on the left and right sides of the picture, in the middle of the frame above the station name. The verses change with the music: when a beat hits, one side shows and lights up its verse while the other side rests, and the next beat brings a new verse on the other side. The text stays upright and readable, and the circling crosses pass in front of it.
 - **Built into the app**: the picture drawing, sound analysis, encoding and RTMP streaming are the app's own code; only the H.264 and AAC encoders built into Windows are used, so no OBS, ffmpeg or other software is needed.
 - **Light on resources**: automatic settings of 1280x720 at 15 frames per second, H.264 video and AAC stereo audio at 128 kbps, about 1.2 Mbps upload. The broadcast uses about 40% of one CPU core and about 37 MB of memory, and nothing is recorded to disk.
 
