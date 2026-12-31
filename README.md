@@ -6,7 +6,7 @@
 
 ### Windows 10 and Windows 11
 
-**Version 1.2.6.0 (portable ZIP, 25 MB)**
+**Version 1.2.7.0 (portable ZIP, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 10 / 11](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip)**
 
@@ -19,7 +19,7 @@ The mixer, MP3 encoder, YouTube-to-MP3 tool and listener server are included. No
 
 ### Windows 8 and Windows 8.1
 
-**Version 1.2.6.0 (single-file EXE installer, 25 MB)**
+**Version 1.2.7.0 (single-file EXE installer, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 8 / 8.1](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe)**
 
@@ -29,7 +29,7 @@ Double-click the installer and click **INSTALL**. It needs no administrator righ
 
 The station computer hosts the listener page. On the station PC open `http://localhost:8000/`. On the same home network open `http://station-computer-ip:8000/` in any browser. Internet Explorer 11 and older devices get a simple player automatically; add `/lite` to the address for the simple player in any browser.
 
-Full instructions, including AI DJ, sound effects, microphone, listener chat, multiple stations and the listener YouTube-to-MP3 panel, are in `Orthodox-Radio-Cast-Quick-Start.txt` inside the download.
+Full instructions, including AI DJ, voice ads, sound effects, microphone, listener chat, multiple stations and the listener YouTube-to-MP3 panel, are in `Orthodox-Radio-Cast-Quick-Start.txt` inside the download.
 
 ## Features
 
@@ -54,6 +54,13 @@ Full instructions, including AI DJ, sound effects, microphone, listener chat, mu
 - **Rules for hard material**: tracks with uncertain or drifting beats get short natural-speed handovers instead of forced beat sync, and the AI DJ avoids random mid-song drops.
 - **Ad breaks**: add spots under ADVERTISEMENTS. With AI AD ON the AI DJ plays ads after the chosen minimum/maximum number of songs and waits for a track boundary; turn AI AD off to use a fixed interval in minutes. Music fades out before an advertisement and the AI DJ returns to music afterwards. STOP AI DJ hands control back to the decks without cutting playback; a transition already in progress is allowed to finish.
 - **Runs locally**: the analysis is an estimate, not human musical judgment, so unusual rhythms, live recordings and changing tempos get conservative handovers. The first run re-analyses the library and caches the results. No online AI service is needed.
+
+### Voice advertisements (VOICE AD)
+
+- **Text-to-speech ad builder**: click VOICE AD to create an advertisement with any installed Windows broadcaster voice, give it a name and a script, click PREVIEW to listen, then CREATE AD to add it to the ADVERTISEMENTS list and the AI DJ rotation.
+- **15 broadcast styles or CUSTOM**: presets from NATURAL and CLASSIC RADIO HOST to DEEP MALE ANNOUNCER, HYPE DJ, NEWS ANCHOR, MOVIE TRAILER, CARTOON FUN and INTIMATE. Moving SPEED (-4 slow to +4 fast) or PITCH (-5 deep to +5 high) fine-tunes a preset and switches it to CUSTOM, or pick CUSTOM to set everything yourself.
+- **Fine sound controls**: SPEED, PITCH, VOLUME (50-100%), PAUSES (NATURAL, SHORT, LONG, DRAMATIC) and NORMALISE LOUDNESS to even the finished ad next to your songs. A live estimate shows the approximate length before you create the ad.
+- **Ready-made scripts and more voices**: pick a template above the script box (STATION ID, AD BREAK INTRO, AD BREAK OUTRO, COMING UP NEXT, SHOW PROMO, SONG REQUEST PROMO, EVENING COMPANY); `{station}` becomes your station name. GET MORE VOICES... opens Windows Settings > Time & language > Speech to add extra voices, which appear in the list the next time you open VOICE AD. The last used voice, style and settings are remembered.
 
 ### Master Sound Studio (EFFECTS)
 
