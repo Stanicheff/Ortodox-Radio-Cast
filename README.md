@@ -6,7 +6,7 @@
 
 ### Windows 10 and Windows 11
 
-**Version 1.2.4.0 (portable ZIP, 25 MB)**
+**Version 1.2.5.0 (portable ZIP, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 10 / 11](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip)**
 
@@ -19,7 +19,7 @@ The mixer, MP3 encoder, YouTube-to-MP3 tool and listener server are included. No
 
 ### Windows 8 and Windows 8.1
 
-**Version 1.2.4.0 (single-file EXE installer, 25 MB)**
+**Version 1.2.5.0 (single-file EXE installer, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 8 / 8.1](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe)**
 
@@ -36,6 +36,7 @@ Full instructions, including AI DJ, sound effects, microphone, listener chat, mu
 ### Four decks and mixer
 
 - **Four decks (A, B, C, D)**, each with play/pause and stop, timeline seek, quick jump to a time, SET CUE / GO TO CUE, four HOT CUES per deck, BPM display, key control, beat SYNC, ECHO and FILTER.
+- **Music library**: ADD MUSIC opens a menu to add individual songs or a whole folder, including every song in all of its subfolders, in one go. Dragging songs or folders onto the window works too, and songs already in the library are skipped.
 - **Per-deck mixer strip**: level slider and three-band equalizer (LO, MID, HI) that steps through 0, +3, +6, -3 and -6 dB. Right-click a band to flatten it; RESET also clears the deck's EQ.
 - **CROSSFADER A / B** with a smooth equal-power blend, plus separate **LOCAL MIX** and **ON-AIR STREAM** output levels.
 - **Separate local and on-air control** for every deck: ON AIR sends that deck to listeners, APP / HEADPHONES controls what you hear on your Windows output (turn it off to keep broadcasting silently). Both decks can be on air at once, and ON AIR ALL puts the whole rig on air.
@@ -82,7 +83,7 @@ Full instructions, including AI DJ, sound effects, microphone, listener chat, mu
 
 1. Download and extract the complete Windows zip (see [Download](#download)). Keep the executable, `NAudio.dll`, and the `tools` and `licenses` folders together.
 2. Run `OrthodoxRadioCast.exe` or `Start-Orthodox-Radio-Cast.cmd`.
-3. Add music, load tracks into the decks, then use **ON AIR** to broadcast and **APP / HEADPHONES** to control local monitoring.
+3. Add music with **ADD MUSIC** (pick songs or a whole folder with subfolders), load tracks into the decks, then use **ON AIR** to broadcast and **APP / HEADPHONES** to control local monitoring.
 4. Click **AI DJ SPIRIT** to start automatic mixing. Add ad audio under ADVERTISEMENTS and turn on AI AD if you want scheduled breaks.
 5. Click **EFFECTS** to open the Master Sound Studio and try **AUTO - AI music calibration** or a preset such as Broadcast.
 6. Click **START SERVER** and open the listener page at `http://localhost:8000/`.
