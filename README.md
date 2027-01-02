@@ -1,12 +1,12 @@
 # Orthodox Radio Cast AI DJ
 
-**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server, live video broadcasting to YouTube with sound-reactive visuals and Bible verses, and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control.
+**Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server, live video broadcasting to YouTube with sound-reactive visuals and Bible verses, and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control. A local diagnostics log records app actions, freezes and crashes for troubleshooting.
 
 ## Download
 
 ### Windows 10 and Windows 11
 
-**Version 1.2.16.0 (portable ZIP, 25 MB)**
+**Version 1.2.17.0 (portable ZIP, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 10 / 11](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip)**
 
@@ -19,7 +19,7 @@ The mixer, MP3 encoder, YouTube-to-MP3 tool, video broadcaster and listener serv
 
 ### Windows 8 and Windows 8.1
 
-**Version 1.2.16.0 (single-file EXE installer, 25 MB)**
+**Version 1.2.17.0 (single-file EXE installer, 25 MB)**
 
 **[Download Orthodox Radio Cast for Windows 8 / 8.1](https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe)**
 
@@ -38,9 +38,10 @@ Full instructions, including AI DJ, voice ads, sound effects, microphone, video 
 - **Four decks (A, B, C, D)**, each with play/pause and stop, timeline seek, quick jump to a time, SET CUE / GO TO CUE, four HOT CUES per deck, BPM display, key control, beat SYNC, ECHO and FILTER.
 - **Music library**: ADD MUSIC opens a menu to add individual songs or a whole folder, including every song in all of its subfolders, in one go. Dragging songs or folders onto the window works too, and songs already in the library are skipped.
 - **Per-deck mixer strip**: level slider and three-band equalizer (LO, MID, HI) that steps through 0, +3, +6, -3 and -6 dB. Right-click a band to flatten it; RESET also clears the deck's EQ.
-- **CROSSFADER A / B** with a smooth equal-power blend, plus separate **LOCAL MIX** and **ON-AIR STREAM** output levels.
-- **Separate local and on-air control** for every deck: ON AIR sends that deck to listeners, APP / HEADPHONES controls what you hear on your Windows output (turn it off to keep broadcasting silently). Both decks can be on air at once, and ON AIR ALL puts the whole rig on air. MONITOR ALL mirrors every deck that is on air into your local output so you hear what listeners hear; it never starts a stopped deck, and a deck loaded later keeps its own APP / HEADPHONES setting until it goes on air.
-- **Selectable Windows playback device** (APP OUTPUT) for local sound and headphone preview.
+- **CROSSFADER A / B** and **CROSSFADER C / D**, each with a smooth equal-power blend, plus separate **OUTPUT 1**, **OUTPUT 2** and **ON-AIR** levels.
+- **Separate local and on-air control** for every deck: ON AIR sends that deck to listeners, MONITOR controls what you hear on your Windows output (turn it off to keep broadcasting silently). Several decks can be on air at once, and ON AIR ALL puts the whole rig on air. MONITOR ALL mirrors every deck that is on air into your local output so you hear what listeners hear; it never starts a stopped deck, and a deck loaded later keeps its own MONITOR setting until it goes on air.
+- **Selectable Windows playback device** (OUTPUT menu) for local monitor sound and headphone preview, plus an optional **second playback device** (OUTPUT 2 menu, or OFF) that plays the same local monitor sound at the same time (for example speakers and headphones). Two separate volume sliders, **OUTPUT 1** and **OUTPUT 2**, set the level of each local device independently.
+- **AI LOCK per deck**: every deck has an AI LOCK button. Lit orange means the AI DJ may mix on that deck; switch a deck off to keep it for your own mixes. While the AI DJ is on air at least two decks stay locked so it can always mix without interrupting the stream.
 - **Microphone input** with device selection (MIC INPUT), its own level (MIC LEVEL) and a MIC OFF AIR switch, independent of the music level.
 - **Push to talk**: click PUSH TO TALK under MIC LEVEL and choose ALT, CTRL or SHIFT (or OFF for the MIC button only). Hold the key while the studio window is active and the microphone goes live; release the key and it stops. Switching to another window or minimizing also stops it. Push to talk never turns off a microphone started with the MIC button or the web admin page, and the chosen key is remembered.
 
@@ -52,7 +53,7 @@ Full instructions, including AI DJ, voice ads, sound effects, microphone, video 
 - **Listener requests**: when listeners request a song from the listening page and it is in the DJ library, the AI DJ plays the oldest request next (picked from the list or typed by title). The request leaves the booth list the moment the song starts on air, the status line marks it `(REQUEST)`, and the chat room cheers the listener.
 - **Listener poll songs**: the status line marks a poll pick with `(POLL)`, and when a voted poll song comes on air the chat room announces the poll winner with its votes.
 - **Fair requests**: each listener can keep up to three requests waiting, asking twice for the same song is gently refused, and the listener page shows how many requests are waiting in the booth.
-- **Uses all four decks**: the AI DJ rotates through decks A, B, C and D and prepares the next idle deck before the transition, so you can keep previewing other tracks on the remaining decks.
+- **Uses all four decks**: the AI DJ rotates through decks A, B, C and D and prepares the next idle deck before the transition, so you can keep previewing other tracks on the remaining decks. It mixes only on decks whose **AI LOCK** is on.
 - **Automated mix settings**: it chooses its own transition and mixing parameters for each mix (transition length, phrase length of 4, 8 or 16 bars, energy preference, tempo range up to ±6%, key lock, beat sync, bass handover, filter sweeps, echo tails, drop punches and gain trims) and adapts them to the material. Short tracks, distant keys, dense midrange or incompatible tempos get shorter, more conservative handovers.
 - **AI mixer EQ**: the AI DJ drives each deck's LO, MID and HI equalizer live during every transition (for example a bass and mid/high swap, a filter-and-EQ sweep, an echo send with a darker tail, or a low/high punch on a drop) and applies a gentle track-aware trim while a song plays alone. The EQ buttons show the AI DJ's live values read-only on its decks. Advertisements always stay flat and clean.
 - **Rules for hard material**: tracks with uncertain or drifting beats get short natural-speed handovers instead of forced beat sync, and the AI DJ avoids random mid-song drops.
@@ -84,6 +85,11 @@ Full instructions, including AI DJ, voice ads, sound effects, microphone, video 
 - **Built into the app**: the picture drawing, sound analysis, encoding and RTMP streaming are the app's own code; only the H.264 and AAC encoders built into Windows are used, so no OBS, ffmpeg or other software is needed.
 - **Light on resources**: automatic settings of 1280x720 at 15 frames per second, H.264 video and AAC stereo audio at 128 kbps, about 1.2 Mbps upload. The broadcast uses about 40% of one CPU core and about 37 MB of memory, and nothing is recorded to disk.
 
+### Stability and diagnostics
+
+- **No more freezes**: the audio engine no longer holds the window's lock while it waits for a song to be read, and picking a BPM on a newly loaded song no longer pauses the window while the song is analyzed. This fixes the intermittent multi-second freezes when starting songs, seeking or during AI DJ transitions.
+- **Diagnostics log**: the app keeps a detailed activity log at `%LOCALAPPDATA%\OrthodoxRadioCast\diagnostics-log.txt` (a second station keeps its own log in `OrthodoxRadioCast-2`, and so on). It records startup details (version, exe build time, Windows and .NET version), deck actions, volume and output changes, AI LOCK, ON AIR, AI DJ, video and microphone events, web admin commands, slow operations, window freezes (which part of the app was busy and for how long, and when the window responds again) and crashes. The file rotates to `diagnostics-log.old` when it passes 4 MB, and nothing is sent anywhere.
+
 ### Listener page, chat and uploads
 
 - **Built-in streaming server** on port 8000 by default: the listener page is at `http://localhost:8000/`, the M3U playlist at `/radio.m3u`. The PORT box next to STATION accepts any port from 1024 to 65535 and APPLY switches a running server immediately. COPY M3U URL copies `http://localhost:8000/radio.m3u`.
@@ -104,7 +110,7 @@ Full instructions, including AI DJ, voice ads, sound effects, microphone, video 
 
 1. Download and extract the complete Windows zip (see [Download](#download)). Keep the executable, `NAudio.dll`, and the `tools` and `licenses` folders together.
 2. Run `OrthodoxRadioCast.exe` or `Start-Orthodox-Radio-Cast.cmd`.
-3. Add music with **ADD MUSIC** (pick songs or a whole folder with subfolders), load tracks into the decks, then use **ON AIR** to broadcast and **APP / HEADPHONES** to control local monitoring.
+3. Add music with **ADD MUSIC** (pick songs or a whole folder with subfolders), load tracks into the decks, then use **ON AIR** to broadcast and **MONITOR** to control local monitoring.
 4. Click **AI DJ SPIRIT** to start automatic mixing. Add ad audio under ADVERTISEMENTS and turn on AI AD if you want scheduled breaks.
 5. Click **EFFECTS** to open the Master Sound Studio and try **AUTO - AI music calibration** or a preset such as Broadcast.
 6. Click **START SERVER** and open the listener page at `http://localhost:8000/`.
