@@ -250,6 +250,21 @@
   .faq-item h3 { margin: 0 0 7px; font-size: 16px; color: var(--text); letter-spacing: 0.01em; }
   .faq-item p { margin: 0; color: #b8c3d8; font-size: 14.5px; overflow-wrap: anywhere; }
 
+  /* contact */
+  .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+  .contact-card {
+    min-width: 0;
+    display: flex; flex-direction: column; align-items: flex-start;
+    background: linear-gradient(180deg, rgba(21, 27, 43, 0.86), rgba(15, 19, 32, 0.86));
+    border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px;
+  }
+  .contact-card .c-label { font-size: 11px; letter-spacing: 0.16em; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+  .contact-card .c-name { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .contact-card .c-value { font-size: 17px; font-weight: 700; color: var(--gold-2); overflow-wrap: anywhere; }
+  .contact-card .c-value:hover { text-decoration: underline; }
+  .contact-card p { margin: 8px 0 14px; color: #b8c3d8; font-size: 14.5px; }
+  .contact-card .btn { margin-top: auto; }
+
   /* footer */
   footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 13.5px; }
   .foot-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 26px; flex-wrap: wrap; }
@@ -269,6 +284,7 @@
     .hero-art { max-width: 620px; }
     .features { grid-template-columns: repeat(2, 1fr); }
     .new-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
     .steps { grid-template-columns: repeat(2, 1fr); }
     nav.links a:not(.btn) { display: none; }
   }
@@ -289,6 +305,17 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#owner",
+      "name": "George Georgiev",
+      "jobTitle": "Owner and software engineer",
+      "description": "Owner and software engineer behind Orthodox Radio Cast DJ Edition, the free Windows internet radio broadcasting software.",
+      "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/#contact",
+      "email": "georgigeorgievwm@gmail.com",
+      "telephone": "+447476282070",
+      "worksFor": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#org" }
+    },
+    {
       "@type": "Organization",
       "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#org",
       "name": "Ortodox Radio Cast",
@@ -302,6 +329,19 @@
       "sameAs": [
         "https://github.com/Stanicheff/Ortodox-Radio-Cast",
         "https://apps.microsoft.com/detail/9P0KKZJHQ748"
+      ],
+      "founder": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#owner" },
+      "email": "georgigeorgievwm@gmail.com",
+      "telephone": "+447476282070",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "name": "George Georgiev",
+          "email": "georgigeorgievwm@gmail.com",
+          "telephone": "+447476282070",
+          "availableLanguage": ["English"]
+        }
       ]
     },
     {
@@ -322,6 +362,7 @@
       "description": "Free Windows internet radio broadcasting software: 4-deck DJ mixer, automatic AI DJ, voice ads, live video to YouTube with Bible verses, listener server.",
       "isPartOf": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#website" },
       "about": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#app" },
+      "author": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#owner" },
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/studio.png",
@@ -381,6 +422,8 @@
       "license": "https://github.com/Stanicheff/Ortodox-Radio-Cast/blob/main/LICENSE",
       "isAccessibleForFree": true,
       "inLanguage": "en",
+      "author": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#owner" },
+      "owner": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#owner" },
       "publisher": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#org" }
     },
     {
@@ -462,6 +505,14 @@
             "@type": "Answer",
             "text": "No. There is no account and no cloud service. Settings, music analysis and listener submissions stay on your own PC in the %LOCALAPPDATA%\\OrthodoxRadioCast folder, and the AI features run locally. The listener page contains a link to a third-party 4fund.com donation widget. See the privacy policy for details."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns and develops Orthodox Radio Cast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Orthodox Radio Cast DJ Edition is owned and developed by George Georgiev, a software engineer, who built the app, the AI DJ, the streaming server and this website. You can contact the owner by email at georgigeorgievwm@gmail.com or by phone at +44 7476282070. See the contact section on this page."
+          }
         }
       ]
     }
@@ -484,6 +535,7 @@
       <a href="#whats-new">What's new</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
       <a href="privacy.html">Privacy</a>
       <a class="btn btn-gold btn-sm" href="#download">Download free</a>
     </nav>
@@ -751,6 +803,37 @@
           <h3>Does the app collect my data?</h3>
           <p>No. There is no account and no cloud service. Settings, music analysis and listener submissions stay on your own PC in the <span class="mono">%LOCALAPPDATA%\OrthodoxRadioCast</span> folder, and the AI features run locally. The listener page contains a link to a third-party 4fund.com donation widget. See the <a href="privacy.html">privacy policy</a> for details.</p>
         </article>
+        <article class="faq-item">
+          <h3>Who owns and develops Orthodox Radio Cast?</h3>
+          <p>Orthodox Radio Cast DJ Edition is owned and developed by George Georgiev, a software engineer, who built the app, the AI DJ, the streaming server and this website. You can contact the owner by email at <a href="mailto:georgigeorgievwm@gmail.com">georgigeorgievwm@gmail.com</a> or by phone at <a href="tel:+447476282070">+44 7476282070</a>. See the <a href="#contact">contact section</a> on this page.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Contact the owner</h2>
+        <p>Orthodox Radio Cast DJ Edition is owned and developed by George Georgiev, a software engineer. Customers, station operators and partners can contact the owner directly about the app.</p>
+      </div>
+      <div class="contact">
+        <article class="contact-card">
+          <span class="c-label">Owner &amp; software engineer</span>
+          <div class="c-name">George Georgiev</div>
+          <p>Owner of Orthodox Radio Cast DJ Edition and the software engineer behind it. The app, the AI DJ, the streaming server and this website are the original work of the owner.</p>
+        </article>
+        <article class="contact-card">
+          <span class="c-label">Email</span>
+          <a class="c-value" href="mailto:georgigeorgievwm@gmail.com">georgigeorgievwm@gmail.com</a>
+          <p>Support questions, bug reports, feature ideas and business enquiries.</p>
+          <a class="btn btn-gold btn-sm" href="mailto:georgigeorgievwm@gmail.com?subject=Orthodox%20Radio%20Cast%20-%20question">Send an email</a>
+        </article>
+        <article class="contact-card">
+          <span class="c-label">Phone</span>
+          <a class="c-value" href="tel:+447476282070">+44 7476282070</a>
+          <p>Call or message the owner for help with the app or your station.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -768,11 +851,13 @@
         <a href="#screenshots">Screenshots</a>
         <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
         <a href="https://github.com/Stanicheff/Ortodox-Radio-Cast">GitHub</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
     <div class="foot-legal">
+      <p><strong style="color:#c3cde0">Owner and developer:</strong> George Georgiev, software engineer &middot; <a href="mailto:georgigeorgievwm@gmail.com">georgigeorgievwm@gmail.com</a> &middot; <a href="tel:+447476282070">+44 7476282070</a></p>
       <p>Copyright &copy; 2026 Ortodox Radio Cast. All rights reserved. Orthodox Radio Cast, Orthodox Radio Cast DJ Edition and the Orthodox Radio Cast logo are trademarks of Ortodox Radio Cast. Microsoft, Windows and the Microsoft Store are trademarks of Microsoft Corporation. All other product names, trademarks and registered trademarks are the property of their respective owners.</p>
       <p>Third-party components: includes NAudio (MIT License), the LAME MP3 encoder 3.100 (LGPL v2) and yt-dlp (Unlicense). License notices are included with the app.</p>
     </div>

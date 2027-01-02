@@ -6,6 +6,8 @@
 
 **Microsoft Store:** [https://apps.microsoft.com/detail/9P0KKZJHQ748](https://apps.microsoft.com/detail/9P0KKZJHQ748)
 
+**Owner and developer:** George Georgiev, software engineer — [georgigeorgievwm@gmail.com](mailto:georgigeorgievwm@gmail.com) · +44 7476282070
+
 ## Download
 
 ### Windows 10 and Windows 11
@@ -145,3 +147,11 @@ Open `Orthodox-Radio-Cast.csproj` in Visual Studio or run `Build-Orthodox-Radio-
 ## Third-party components
 
 The package includes NAudio (MIT), the LAME MP3 encoder (LGPL 2) and yt-dlp (Unlicense). See `THIRD-PARTY-NOTICES.txt` and the `licenses` folder for notices and license texts.
+
+## Contact
+
+Orthodox Radio Cast DJ Edition is owned and developed by George Georgiev, software engineer. The app, the AI DJ, the streaming server and the website are the owner's own work.
+
+- Email: [georgigeorgievwm@gmail.com](mailto:georgigeorgievwm@gmail.com)
+- Phone: [+44 7476282070](tel:+447476282070)
+- Website: [https://stanicheff.github.io/Ortodox-Radio-Cast/](https://stanicheff.github.io/Ortodox-Radio-Cast/)
