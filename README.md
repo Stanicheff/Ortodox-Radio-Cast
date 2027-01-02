@@ -2,6 +2,8 @@
 
 **Orthodox Radio Cast** is a Windows radio studio for mixing music and broadcasting a live station from one app. It combines a four-deck DJ mixer, an automatic AI DJ, a master sound processor, a built-in MP3 streaming server, live video broadcasting to YouTube with sound-reactive visuals and Bible verses, and a listener page with live chat, song requests, uploads, YouTube to MP3, a live poll and web admin remote control. A local diagnostics log records app actions, freezes and crashes for troubleshooting.
 
+**Website:** [https://stanicheff.github.io/Ortodox-Radio-Cast/](https://stanicheff.github.io/Ortodox-Radio-Cast/)
+
 ## Download
 
 ### Windows 10 and Windows 11

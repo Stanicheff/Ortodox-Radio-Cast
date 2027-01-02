@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthodox Radio Cast DJ Edition — Free Windows internet radio studio</title>
+<meta name="description" content="Turn your Windows PC into a complete internet radio station: four decks, AI DJ mixing, AI LOCK per deck, two local outputs, microphone, a built-in listener server, live video to YouTube with Bible verses, and more. Free download for Windows 10, 11 and 8.1.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://stanicheff.github.io/Ortodox-Radio-Cast/">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orthodox Radio Cast">
+<meta property="og:title" content="Orthodox Radio Cast DJ Edition — Free Windows internet radio studio">
+<meta property="og:description" content="Four decks, AI DJ mixing, AI LOCK per deck, two local outputs, microphone, built-in listener server and live video to YouTube with Bible verses. Free for Windows 10, 11 and 8.1.">
+<meta property="og:url" content="https://stanicheff.github.io/Ortodox-Radio-Cast/">
+<meta property="og:image" content="https://stanicheff.github.io/Ortodox-Radio-Cast/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #0f1320;
+    --panel-2: #151b2b;
+    --line: rgba(148, 168, 210, 0.16);
+    --line-strong: rgba(148, 168, 210, 0.30);
+    --text: #eef2fa;
+    --muted: #9aa7c0;
+    --gold: #f0c24b;
+    --gold-2: #ffd97a;
+    --gold-deep: #b8862a;
+    --cyan: #4fd6f2;
+    --magenta: #ff5fd9;
+    --green: #3bdd94;
+    --orange: #ff9b3d;
+    --radius: 18px;
+    --max: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--gold-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  .mono { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+
+  /* backdrop glow */
+  .glow {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 82% -6%, rgba(64, 110, 220, 0.20), transparent 60%),
+      radial-gradient(800px 500px at 8% 8%, rgba(240, 194, 75, 0.10), transparent 60%),
+      radial-gradient(900px 700px at 50% 110%, rgba(120, 60, 200, 0.10), transparent 60%);
+  }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(5, 7, 13, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; gap: 18px; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; letter-spacing: 0.04em; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; }
+  .brand span { font-size: 15px; }
+  .brand small { display: block; font-size: 10.5px; letter-spacing: 0.16em; color: var(--gold); font-weight: 600; }
+  nav.links { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  nav.links a { color: var(--muted); font-size: 14px; padding: 8px 12px; border-radius: 9px; }
+  nav.links a:hover { color: var(--text); background: rgba(255,255,255,0.05); text-decoration: none; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-gold {
+    color: #1b1303;
+    background: linear-gradient(180deg, #ffe08e, #eeb93c);
+    box-shadow: 0 8px 26px rgba(240, 194, 75, 0.28), inset 0 1px 0 rgba(255,255,255,0.55);
+  }
+  .btn-gold:hover { box-shadow: 0 10px 30px rgba(240, 194, 75, 0.40), inset 0 1px 0 rgba(255,255,255,0.55); }
+  .btn-ghost {
+    color: var(--text); background: rgba(255,255,255,0.04); border-color: var(--line-strong);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .btn-sm { padding: 9px 15px; font-size: 13.5px; border-radius: 10px; }
+  nav.links .btn { margin-left: 8px; }
+
+  /* hero */
+  .hero { padding: 58px 0 26px; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.18em; font-weight: 700; color: var(--gold);
+    padding: 6px 12px; border: 1px solid rgba(240, 194, 75, 0.35); border-radius: 999px;
+    background: rgba(240, 194, 75, 0.07);
+  }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); display: inline-block; }
+  h1 {
+    font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1; margin: 18px 0 14px; letter-spacing: -0.01em;
+  }
+  h1 em { font-style: normal; color: var(--gold-2); }
+  .lead { color: #c3cde0; font-size: 18px; margin: 0 0 26px; max-width: 56ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 0; list-style: none; color: var(--muted); font-size: 13.5px; }
+  .facts li { display: flex; align-items: center; gap: 7px; }
+  .facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .hero-art { position: relative; }
+  .hero-art img { border-radius: var(--radius); border: 1px solid var(--line-strong); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(64, 110, 220, 0.18); }
+  .version-tag {
+    position: absolute; left: 16px; bottom: 16px;
+    background: rgba(5, 7, 13, 0.82); border: 1px solid rgba(240, 194, 75, 0.4);
+    color: var(--gold-2); font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  /* big studio shot */
+  .showcase { padding: 26px 0 12px; }
+  .shot-card {
+    background: linear-gradient(180deg, rgba(21, 27, 43, 0.9), rgba(15, 19, 32, 0.9));
+    border: 1px solid var(--line); border-radius: 22px; padding: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+  .shot-card img { border-radius: 12px; border: 1px solid var(--line); width: 100%; height: auto; cursor: zoom-in; }
+  .shot-cap { color: var(--muted); font-size: 13.5px; padding: 12px 6px 2px; text-align: center; }
+
+  /* sections */
+  section { padding: 64px 0 10px; }
+  .sec-head { max-width: 720px; margin-bottom: 30px; }
+  .sec-head h2 { font-size: clamp(26px, 3.2vw, 36px); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .sec-head p { color: var(--muted); margin: 0; font-size: 16.5px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: linear-gradient(180deg, rgba(21, 27, 43, 0.86), rgba(15, 19, 32, 0.86));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent, var(--gold)), transparent); opacity: 0.7;
+  }
+  .ico {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
+    background: rgba(240, 194, 75, 0.10); border: 1px solid rgba(240, 194, 75, 0.30); color: var(--gold-2);
+  }
+  .ico svg { width: 22px; height: 22px; }
+  .card h3 { font-size: 17.5px; margin: 0 0 8px; letter-spacing: 0.01em; }
+  .card p { margin: 0; color: #b8c3d8; font-size: 14.5px; }
+  .card.tag-new h3::after {
+    content: "NEW"; font-size: 10px; letter-spacing: 0.12em; vertical-align: middle;
+    background: rgba(240, 194, 75, 0.15); color: var(--gold-2); border: 1px solid rgba(240, 194, 75, 0.4);
+    padding: 2px 6px; border-radius: 6px; margin-left: 8px;
+  }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  figure.shot {
+    margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  figure.shot.wide { grid-column: 1 / -1; }
+  figure.shot img { width: 100%; height: auto; cursor: zoom-in; transition: transform .25s ease; }
+  figure.shot img:hover { transform: scale(1.012); }
+  figure.shot figcaption { padding: 14px 18px 16px; color: #c3cde0; font-size: 14.5px; border-top: 1px solid var(--line); }
+  figure.shot figcaption b { color: var(--text); display: block; font-size: 15px; margin-bottom: 2px; }
+
+  /* whats new */
+  .new-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+  .new-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .new-list li {
+    background: linear-gradient(180deg, rgba(21, 27, 43, 0.86), rgba(15, 19, 32, 0.86));
+    border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; font-size: 14.5px; color: #b8c3d8;
+  }
+  .new-list li b { color: var(--text); display: block; font-size: 14px; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .new-list li b span { color: var(--gold); }
+  .aside-card {
+    background: radial-gradient(600px 240px at 30% 0%, rgba(240, 194, 75, 0.12), transparent 70%), var(--panel);
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 24px 22px;
+  }
+  .aside-card h3 { margin: 0 0 8px; font-size: 19px; }
+  .aside-card p { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
+  .aside-card ul { margin: 0; padding-left: 18px; color: #b8c3d8; font-size: 14.5px; }
+  .aside-card li { margin-bottom: 6px; }
+
+  /* download */
+  .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+  .dl-card {
+    background: linear-gradient(180deg, rgba(21, 27, 43, 0.9), rgba(15, 19, 32, 0.9));
+    border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .dl-card.featured { border-color: rgba(240, 194, 75, 0.45); box-shadow: 0 20px 60px rgba(240, 194, 75, 0.08); }
+  .dl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .dl-card h3 { margin: 0; font-size: 21px; }
+  .pill { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); }
+  .pill.gold { color: var(--gold-2); border-color: rgba(240, 194, 75, 0.45); background: rgba(240, 194, 75, 0.08); }
+  .dl-card p { margin: 0; color: #b8c3d8; font-size: 14.5px; }
+  .dl-card .btn { margin-top: 10px; align-self: flex-start; }
+  .dl-meta { color: var(--muted); font-size: 13px; }
+  .store-card {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    background: rgba(255,255,255,0.03); border: 1px dashed var(--line-strong); border-radius: 16px; padding: 16px 20px; color: var(--muted); font-size: 14px;
+    margin-bottom: 26px;
+  }
+  .store-card b { color: var(--text); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 22px; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; color: #b8c3d8; font-size: 14px; position: relative; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; margin-bottom: 10px;
+    background: rgba(240, 194, 75, 0.14); color: var(--gold-2); font-weight: 700; font-size: 13px; border: 1px solid rgba(240, 194, 75, 0.35);
+  }
+  .req { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; color: var(--muted); font-size: 14px; }
+  .req b { color: var(--text); }
+  .req ul { margin: 8px 0 0; padding-left: 20px; }
+  .req li { margin-bottom: 4px; }
+
+  /* footer */
+  footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 13.5px; }
+  .foot-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 26px; flex-wrap: wrap; }
+  .foot-brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; }
+  .foot-brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-legal { margin-top: 20px; line-height: 1.7; max-width: 92ch; font-size: 12.5px; color: #7f8ba3; }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(3, 5, 10, 0.92); display: none; align-items: center; justify-content: center; padding: 26px; cursor: zoom-out; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 96vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--line-strong); box-shadow: 0 30px 90px rgba(0,0,0,0.8); }
+  .lb-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #c3cde0; font-size: 13.5px; padding: 0 20px; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-art { max-width: 620px; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .new-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    nav.links a:not(.btn) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .features { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
+    .dl-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .hero { padding-top: 36px; }
+    section { padding-top: 46px; }
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="Orthodox Radio Cast icon">
+      <span>ORTHODOX RADIO CAST<small>DJ EDITION</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#whats-new">What's new</a>
+      <a href="#download">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="btn btn-gold btn-sm" href="#download">Download free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>WINDOWS RADIO STUDIO &middot; VERSION 1.2.17.0</span>
+        <h1>Your own <em>internet radio station</em>, straight from your PC.</h1>
+        <p class="lead">Orthodox Radio Cast DJ Edition turns your Windows computer into a complete broadcasting studio: four decks, an AI DJ that mixes on its own, a microphone, a built-in listener server and live video to YouTube &mdash; with no account, no cloud service and no extra software.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip">Download for Windows 10 / 11</a>
+          <a class="btn btn-ghost" href="#download">Windows 8 / 8.1 installer</a>
+        </div>
+        <ul class="facts">
+          <li>Free download &middot; 25 MB</li>
+          <li>No account or subscription</li>
+          <li>Your music stays on your PC</li>
+          <li>Works offline</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero.jpg" alt="Orthodox Radio Cast DJ Edition — logo artwork" width="1920" height="1080">
+        <span class="version-tag mono">v1.2.17.0 &middot; Windows 10 / 11 &amp; 8.1</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="wrap">
+      <div class="shot-card">
+        <img src="assets/studio.png" alt="Orthodox Radio Cast DJ Edition studio window with four decks, AI LOCK buttons, OUTPUT 1 and OUTPUT 2 volume sliders, ON-AIR volume, microphone controls and the listener poll panel." width="1440" height="920" class="zoom">
+        <div class="shot-cap">The studio: four decks with AI LOCK on every deck, OUTPUT 1 and OUTPUT 2 local volume sliders, ON-AIR stream volume, microphone controls, listener poll and built-in server &mdash; all in one window.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Everything a station needs, in one window</h2>
+        <p>Built for Orthodox internet radio and beyond &mdash; designed to run on your own Windows PC, with the mixing, the stream and the listeners all handled by the app.</p>
+      </div>
+      <div class="features">
+        <article class="card" style="--accent:#f0c24b">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12"/></svg></div>
+          <h3>Four decks &amp; studio mixer</h3>
+          <p>Load MP3, WAV, WMA, AAC, M4A and AIFF onto Decks A&ndash;D. Every deck has MONITOR and ON AIR switches, its own level and 3-band EQ, HOT CUES, beat SYNC, ECHO and FILTER &mdash; with CROSSFADER A / B and CROSSFADER C / D.</p>
+        </article>
+        <article class="card" style="--accent:#ff5fd9">
+          <div class="ico" style="background:rgba(255,95,217,.10);border-color:rgba(255,95,217,.32);color:#ff8ee4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>AI DJ SPIRIT</h3>
+          <p>Beat, key, phrase and loudness analysis runs in the background. The AI DJ picks the next song, prepares the idle deck, mixes with beat sync, live EQ moves, echo trails and filter sweeps, and runs your advertisement breaks.</p>
+        </article>
+        <article class="card tag-new" style="--accent:#ff9b3d">
+          <div class="ico" style="background:rgba(255,155,61,.12);border-color:rgba(255,155,61,.38);color:#ffb56e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
+          <h3>AI LOCK on every deck</h3>
+          <p>Lit orange means the AI DJ may mix on that deck. Switch a deck off to keep it for your own mixes &mdash; the AI DJ uses only locked decks, and while it is on air at least two decks stay locked so the stream never stops.</p>
+        </article>
+        <article class="card tag-new" style="--accent:#3bdd94">
+          <div class="ico" style="background:rgba(59,221,148,.10);border-color:rgba(59,221,148,.32);color:#72f0b4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></div>
+          <h3>Two local outputs, two volumes</h3>
+          <p>Play the same monitor sound on two Windows playback devices at once &mdash; speakers and headphones, for example. Separate OUTPUT 1 and OUTPUT 2 sliders set each device&rsquo;s level next to the ON-AIR stream volume.</p>
+        </article>
+        <article class="card" style="--accent:#4fd6f2">
+          <div class="ico" style="background:rgba(79,214,242,.10);border-color:rgba(79,214,242,.32);color:#8ae4f8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+          <h3>Microphone &amp; push to talk</h3>
+          <p>Independent microphone level for local monitoring and the live stream, PUSH TO TALK with ALT, CTRL or SHIFT, and a clear MIC LIVE indicator so you always know when you are on air.</p>
+        </article>
+        <article class="card" style="--accent:#f0c24b">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h2M8 12h2M12 12h2M16 12h2M20 12h0"/><path d="M6 8v8M10 5v14M14 8v8M18 6v12"/></svg></div>
+          <h3>Master Sound Studio</h3>
+          <p>Shape the sound on both local and on-air buses: 6-band EQ, enhancer, 3D + Bass, broadcast compressor and presets &mdash; plus AUTO, AI music calibration that listens and adapts as the music plays.</p>
+        </article>
+        <article class="card" style="--accent:#4fd6f2">
+          <div class="ico" style="background:rgba(79,214,242,.10);border-color:rgba(79,214,242,.32);color:#8ae4f8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></div>
+          <h3>Voice advertisements</h3>
+          <p>Create voice ads with built-in Windows text-to-speech broadcaster voices: 15 styles from NATURAL to MOVIE TRAILER, ready-made scripts, speed, pitch, pauses and loudness normalisation.</p>
+        </article>
+        <article class="card" style="--accent:#ff5fd9">
+          <div class="ico" style="background:rgba(255,95,217,.10);border-color:rgba(255,95,217,.32);color:#ff8ee4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg></div>
+          <h3>Built-in listener server</h3>
+          <p>Stream directly from your PC with the included MP3 encoder on port 8000 &mdash; no separate streaming service. The listener page has a music-reactive visualizer, polls, song requests, chat, uploads and YouTube-to-MP3.</p>
+        </article>
+        <article class="card" style="--accent:#3bdd94">
+          <div class="ico" style="background:rgba(59,221,148,.10);border-color:rgba(59,221,148,.32);color:#72f0b4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <h3>Remote control from any browser</h3>
+          <p>Sign in to the web admin page at <span class="mono">http://your-pc:8000/admin</span> to control decks, AI DJ, master volumes and the live poll &mdash; with a username and password that can only be created inside the desktop app.</p>
+        </article>
+        <article class="card" style="--accent:#ff5fd9">
+          <div class="ico" style="background:rgba(255,95,217,.10);border-color:rgba(255,95,217,.32);color:#ff8ee4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg></div>
+          <h3>Live video to YouTube</h3>
+          <p>Stream a live video picture to YouTube Live or any RTMP service: logo, ON AIR badge, now playing, a 72-band equalizer and Orthodox crosses that shine with every beat &mdash; plus Bible verses that change with the music in a new random colour.</p>
+        </article>
+        <article class="card" style="--accent:#f0c24b">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Local, private, simple</h3>
+          <p>No account, no subscription, no cloud or external AI service. Your music files stay where they are; settings, analysis data and listener uploads are stored on your own PC and nothing is sent to the developer.</p>
+        </article>
+        <article class="card tag-new" style="--accent:#ff9b3d">
+          <div class="ico" style="background:rgba(255,155,61,.12);border-color:rgba(255,155,61,.38);color:#ffb56e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/></svg></div>
+          <h3>Diagnostics log</h3>
+          <p>A detailed local activity log records actions, slow operations, freezes and crashes so any problem can be traced in seconds. Version 1.2.17.0 also fixes the intermittent freezes when starting songs, seeking and during AI DJ transitions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Look inside the studio</h2>
+        <p>Click any picture to enlarge it. Every screenshot is from the real app.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot wide">
+          <img src="assets/video-verses-1.png" alt="Live video picture from Orthodox Radio Cast: dark blue visualizer, equalizer bars, orbiting Orthodox crosses and a Bible verse on the left." class="zoom" loading="lazy">
+          <figcaption><b>Live video broadcast &middot; Bible verses</b>Verse text with its reference appears left and right of the picture, stays in full view for about two seconds, then fades &mdash; and every verse comes in a new random colour while Orthodox crosses circle the centre and react to the beat.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/sound-studio.png" alt="Master Sound Studio window with Equalizer, Enhancement, 3D + Bass and Dynamics tabs." class="zoom" loading="lazy">
+          <figcaption><b>Master Sound Studio</b>Six EQ bands, enhancer, 3D + Bass and Dynamics tabs, presets and AUTO AI music calibration &mdash; applied live to local and on-air sound.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/voice-ad.png" alt="Create voice advertisement window with broadcaster voice, style, speed, pitch, volume, pauses and script." class="zoom" loading="lazy">
+          <figcaption><b>Create voice advertisements</b>Pick a broadcaster voice and one of 15 styles, fine-tune speed, pitch, volume and pauses, or start from a ready-made script.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/video-verses-2.png" alt="Second frame of the live video with a verse in a different colour." class="zoom" loading="lazy">
+          <figcaption><b>Verses in every colour</b>The next verse enters on the other side after the previous one has gone, in a fresh random colour.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/listener-page.png" alt="Listener page with live player, listener poll, song request form and upload form." class="zoom" loading="lazy">
+          <figcaption><b>Listener page</b>Live player, music-reactive visualizer, polls, song requests, uploads, chat and YouTube-to-MP3 &mdash; served straight from your PC.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/web-admin.png" alt="Web admin sign-in page for remote Station Control." class="zoom" loading="lazy">
+          <figcaption><b>Web admin &middot; Station Control</b>Sign in from any browser to run decks, AI DJ, master levels and the live poll remotely.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="whats-new">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What&rsquo;s new in version 1.2.17.0</h2>
+        <p>Released January 2, 2027. This update makes the studio more personal, more flexible and rock solid.</p>
+      </div>
+      <div class="new-grid">
+        <ul class="new-list">
+          <li><b><span>AI LOCK</span> FOR EVERY DECK</b>Each deck now has an AI LOCK button. Lit orange means the AI DJ may mix on that deck; switch it off to keep the deck for your own mixes. While the AI DJ is on air at least two decks stay locked, so it always has a deck ready and never interrupts the stream.</li>
+          <li><b><span>SECOND AUDIO OUTPUT</span></b>A new OUTPUT 2 menu under the main output device plays the same local monitor sound on a second Windows playback device at the same time &mdash; for example speakers and headphones &mdash; or set it to OFF.</li>
+          <li><b><span>OUTPUT 1 / OUTPUT 2</span> VOLUMES</b>The single LOCAL MIX volume was replaced by two separate sliders, one for each local output device, right next to the ON-AIR stream volume.</li>
+          <li><b><span>FREEZE FIX</span></b>Fixed the intermittent multi-second freezes when starting songs, seeking or during AI DJ transitions. The audio engine no longer holds the window&rsquo;s lock while it waits for a song to be read, and picking a BPM on a newly loaded song no longer pauses the window while the song is analysed.</li>
+          <li><b><span>DIAGNOSTICS LOG</span></b>The app now keeps a detailed activity log at <span class="mono">%LOCALAPPDATA%\OrthodoxRadioCast\diagnostics-log.txt</span> with startup details, deck and volume actions, ON AIR, AI DJ, video and web admin events, slow operations, freezes and crashes &mdash; so any future problem can be traced quickly. It stays on your computer.</li>
+        </ul>
+        <aside class="aside-card">
+          <h3>Also in this release</h3>
+          <p>Everything from recent updates is included:</p>
+          <ul>
+            <li><b>Live video broadcast</b> to YouTube Live or any RTMP service, built into the app.</li>
+            <li><b>Bible verses</b> in the video that change with the music, stay about two seconds and appear in a new random colour each time.</li>
+            <li><b>AI DJ</b> background analysis, smart look-ahead mixing and live AI mixer EQ.</li>
+            <li><b>Voice ads</b> with 15 broadcast styles and ready-made scripts.</li>
+            <li><b>Listener page</b> with up next, recently played, LOVE THIS SONG and a faster server for large audiences.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Download Orthodox Radio Cast DJ Edition</h2>
+        <p>Version 1.2.17.0 &middot; Free &middot; No music is bundled &mdash; you supply your own music and advertisements.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card featured">
+          <div class="dl-top">
+            <h3>Windows 10 &amp; Windows 11</h3>
+            <span class="pill gold">Recommended</span>
+          </div>
+          <p>Portable ZIP, 25 MB. Extract the whole zip into a folder and run <b class="mono">OrthodoxRadioCast.exe</b>. The mixer, MP3 encoder, YouTube-to-MP3 tool, video broadcaster and listener server are all included &mdash; no extra software needed.</p>
+          <a class="btn btn-gold" href="https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip">Download the Windows 10 / 11 ZIP</a>
+          <span class="dl-meta">Version 1.2.17.0 &middot; 64-bit &middot; 26.4 MB</span>
+        </div>
+        <div class="dl-card">
+          <div class="dl-top">
+            <h3>Windows 8 &amp; Windows 8.1</h3>
+            <span class="pill">Installer</span>
+          </div>
+          <p>Single-file EXE installer, 25 MB. Double-click the installer and click <b>INSTALL</b>. It needs no administrator rights, installs for your Windows account only, and adds Desktop and Start Menu shortcuts.</p>
+          <a class="btn btn-ghost" href="https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/windows8_version_OrthodoxRadioCast.exe">Download the Windows 8 / 8.1 installer</a>
+          <span class="dl-meta">Version 1.2.17.0 &middot; 32-bit and 64-bit &middot; 26.8 MB</span>
+        </div>
+      </div>
+      <div class="store-card">
+        <span class="pill gold">Microsoft Store</span>
+        <span><b>Orthodox Radio Cast DJ Edition</b> &mdash; version 1.2.17.0 is also prepared for the Microsoft Store on Windows 10 and 11. Search for &ldquo;Orthodox Radio Cast DJ Edition&rdquo; in the Microsoft Store app.</span>
+      </div>
+      <ol class="steps">
+        <li>Extract the whole zip into a folder (or run the Windows 8 installer) and keep all files together, including <b class="mono">NAudio.dll</b> and the <b class="mono">tools</b> and <b class="mono">licenses</b> folders.</li>
+        <li>Double-click <b class="mono">OrthodoxRadioCast.exe</b>, or run <b class="mono">Start-Orthodox-Radio-Cast.cmd</b>.</li>
+        <li>If Windows shows &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>. The app is not code-signed, so Windows may warn once.</li>
+        <li>If Windows Firewall asks when the listener server starts, allow access so listeners can reach your station (default port 8000).</li>
+      </ol>
+      <div class="req">
+        <b>Requirements and notes</b>
+        <ul>
+          <li>Windows 10 version 1809 or later (64-bit), Windows 11, or Windows 8 / 8.1 desktop with .NET Framework 4.5 or newer.</li>
+          <li>A microphone is optional. Music is not included; add your own MP3, WAV, WMA, AAC, M4A or AIFF files.</li>
+          <li>Listeners on your home network open <span class="mono">http://your-pc-ip:8000/</span>. Reaching listeners on the internet may need port forwarding on your router.</li>
+          <li>Full instructions are in <b class="mono">Orthodox-Radio-Cast-Quick-Start.txt</b> inside the download, and in the <a href="https://github.com/Stanicheff/Ortodox-Radio-Cast#readme">project README on GitHub</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/icon.png" alt="">
+        <div>ORTHODOX RADIO CAST<small style="display:block;color:var(--gold);font-size:10.5px;letter-spacing:.16em">DJ EDITION &middot; VERSION 1.2.17.0</small></div>
+      </div>
+      <div class="foot-links">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/Stanicheff/Ortodox-Radio-Cast">GitHub</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p>Copyright &copy; 2026 Ortodox Radio Cast. All rights reserved. Orthodox Radio Cast, Orthodox Radio Cast DJ Edition and the Orthodox Radio Cast logo are trademarks of Ortodox Radio Cast. Microsoft, Windows and the Microsoft Store are trademarks of Microsoft Corporation. All other product names, trademarks and registered trademarks are the property of their respective owners.</p>
+      <p>Third-party components: includes NAudio (MIT License), the LAME MP3 encoder 3.100 (LGPL v2) and yt-dlp (Unlicense). License notices are included with the app.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <img id="lb-img" alt="">
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var zoom = document.querySelectorAll('img.zoom');
+  for (var i = 0; i < zoom.length; i++) {
+    zoom[i].addEventListener('click', function () {
+      lbImg.src = this.currentSrc || this.src;
+      lbImg.alt = this.alt || '';
+      var fig = this.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      var shotCard = this.closest('.shot-card');
+      var shotCap = shotCard ? shotCard.querySelector('.shot-cap') : null;
+      lbCap.textContent = cap ? cap.textContent.trim() : (shotCap ? shotCap.textContent.trim() : '');
+      lb.classList.add('open');
+    });
+  }
+  function close() { lb.classList.remove('open'); lbImg.src = ''; }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
