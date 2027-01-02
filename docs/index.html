@@ -4,17 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orthodox Radio Cast DJ Edition — Free Windows internet radio studio</title>
-<meta name="description" content="Turn your Windows PC into a complete internet radio station: four decks, AI DJ mixing, AI LOCK per deck, two local outputs, microphone, a built-in listener server, live video to YouTube with Bible verses, and more. Free download for Windows 10, 11 and 8.1.">
+<meta name="description" content="Free Windows internet radio broadcasting software: 4-deck DJ mixer, automatic AI DJ, voice ads, live video to YouTube with Bible verses, listener server.">
+<meta name="keywords" content="internet radio software, internet radio broadcasting software, radio automation software, free DJ software for Windows, internet radio station software, AI DJ, radio streaming server, live video to YouTube, Orthodox radio, Windows 10, Windows 11, Windows 8.1">
+<meta name="author" content="Ortodox Radio Cast">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="https://stanicheff.github.io/Ortodox-Radio-Cast/">
 <link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orthodox Radio Cast">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Orthodox Radio Cast DJ Edition — Free Windows internet radio studio">
-<meta property="og:description" content="Four decks, AI DJ mixing, AI LOCK per deck, two local outputs, microphone, built-in listener server and live video to YouTube with Bible verses. Free for Windows 10, 11 and 8.1.">
+<meta property="og:description" content="Free Windows internet radio broadcasting software: 4-deck DJ mixer, automatic AI DJ, voice ads, live video to YouTube with Bible verses, listener server.">
 <meta property="og:url" content="https://stanicheff.github.io/Ortodox-Radio-Cast/">
 <meta property="og:image" content="https://stanicheff.github.io/Ortodox-Radio-Cast/assets/hero.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Orthodox Radio Cast DJ Edition logo artwork">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orthodox Radio Cast DJ Edition — Free Windows internet radio studio">
+<meta name="twitter:description" content="Free Windows internet radio broadcasting software: 4-deck DJ mixer, automatic AI DJ, voice ads, live video to YouTube with Bible verses, listener server.">
+<meta name="twitter:image" content="https://stanicheff.github.io/Ortodox-Radio-Cast/assets/hero.jpg">
 <style>
   :root {
     --bg: #05070d;
@@ -229,6 +240,16 @@
   .req ul { margin: 8px 0 0; padding-left: 20px; }
   .req li { margin-bottom: 4px; }
 
+  /* faq */
+  .faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start; }
+  .faq-item {
+    min-width: 0;
+    background: linear-gradient(180deg, rgba(21, 27, 43, 0.86), rgba(15, 19, 32, 0.86));
+    border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+  }
+  .faq-item h3 { margin: 0 0 7px; font-size: 16px; color: var(--text); letter-spacing: 0.01em; }
+  .faq-item p { margin: 0; color: #b8c3d8; font-size: 14.5px; overflow-wrap: anywhere; }
+
   /* footer */
   footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 13.5px; }
   .foot-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 26px; flex-wrap: wrap; }
@@ -254,6 +275,7 @@
   @media (max-width: 640px) {
     .features { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: 1fr; }
+    .faq { grid-template-columns: 1fr; }
     .dl-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
     .dl-card .btn { white-space: normal; align-self: stretch; text-align: center; }
@@ -262,6 +284,190 @@
     section { padding-top: 46px; }
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#org",
+      "name": "Ortodox Radio Cast",
+      "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/icon.png",
+        "width": 300,
+        "height": 300
+      },
+      "sameAs": [
+        "https://github.com/Stanicheff/Ortodox-Radio-Cast",
+        "https://apps.microsoft.com/detail/9P0KKZJHQ748"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#website",
+      "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/",
+      "name": "Orthodox Radio Cast DJ Edition",
+      "alternateName": "Orthodox Radio Cast",
+      "description": "Free Windows internet radio broadcasting software with a four-deck DJ mixer, AI DJ, voice ads, live video to YouTube and a built-in listener server.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#org" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#webpage",
+      "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/",
+      "name": "Orthodox Radio Cast DJ Edition — Free Windows internet radio studio",
+      "description": "Free Windows internet radio broadcasting software: 4-deck DJ mixer, automatic AI DJ, voice ads, live video to YouTube with Bible verses, listener server.",
+      "isPartOf": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#website" },
+      "about": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#app" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/studio.png",
+        "width": 1440,
+        "height": 920
+      },
+      "inLanguage": "en",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#app",
+      "name": "Orthodox Radio Cast DJ Edition",
+      "alternateName": "Orthodox Radio Cast",
+      "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Internet radio broadcasting and DJ software",
+      "operatingSystem": "Windows 10, Windows 11, Windows 8.1, Windows 8",
+      "softwareVersion": "1.2.17.0",
+      "datePublished": "2027-01-02",
+      "fileSize": "26.4MB",
+      "downloadUrl": "https://github.com/Stanicheff/Ortodox-Radio-Cast/raw/main/Orthodox-Radio-Cast-DJ-Edition/Orthodox-Radio-Cast-DJ-Edition.zip",
+      "installUrl": "https://apps.microsoft.com/detail/9P0KKZJHQ748",
+      "softwareHelp": "https://github.com/Stanicheff/Ortodox-Radio-Cast#readme",
+      "sameAs": [
+        "https://apps.microsoft.com/detail/9P0KKZJHQ748",
+        "https://github.com/Stanicheff/Ortodox-Radio-Cast"
+      ],
+      "screenshot": [
+        "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/studio.png",
+        "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/sound-studio.png",
+        "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/voice-ad.png",
+        "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/video-verses-1.png",
+        "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/listener-page.png",
+        "https://stanicheff.github.io/Ortodox-Radio-Cast/assets/web-admin.png"
+      ],
+      "featureList": [
+        "Four-deck DJ mixer (Decks A-D) with crossfaders, 3-band EQ, hot cues, beat sync, echo and filter",
+        "AI DJ that analyses beat, key, phrase and loudness and mixes the next song on its own",
+        "AI LOCK switch on every deck to keep manual decks for the DJ",
+        "Second local audio output with separate OUTPUT 1 and OUTPUT 2 volume sliders",
+        "Microphone input with push-to-talk and independent local and on-air levels",
+        "Master Sound Studio with 6-band EQ, enhancer, 3D + Bass and dynamics",
+        "Voice advertisements with broadcaster text-to-speech voices in 15 styles",
+        "Built-in MP3 streaming server with listener page, polls, song requests, uploads and chat",
+        "Web admin remote control from any browser",
+        "Live video broadcast to YouTube Live or any RTMP service with Bible verses",
+        "Diagnostics log for troubleshooting freezes and crashes"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/#download"
+      },
+      "license": "https://github.com/Stanicheff/Ortodox-Radio-Cast/blob/main/LICENSE",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "publisher": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#faq",
+      "url": "https://stanicheff.github.io/Ortodox-Radio-Cast/",
+      "name": "Frequently asked questions about Orthodox Radio Cast",
+      "isPartOf": { "@id": "https://stanicheff.github.io/Ortodox-Radio-Cast/#webpage" },
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Orthodox Radio Cast DJ Edition free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Orthodox Radio Cast DJ Edition is a free download for Windows 10, 11 and 8.1. There is no account, no subscription and no cloud service. You can download the portable ZIP or the Windows 8 installer from this page, or install the app from the Microsoft Store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I do with this internet radio software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It turns a Windows PC into a complete internet radio station: a four-deck DJ mixer, an automatic AI DJ that mixes on its own, voice advertisements, a master sound processor, a built-in MP3 streaming server with a listener page, and live video broadcasting to YouTube Live with a sound-reactive visualizer and Bible verses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Windows versions are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The portable ZIP and the Microsoft Store version run on Windows 10 (version 1809 or later) and Windows 11, 64-bit. The single-file installer supports Windows 8 and Windows 8.1, 32-bit and 64-bit, and needs .NET Framework 4.5 or newer, which comes with those systems. Windows RT (ARM) is not supported."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need extra software or a separate streaming server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The mixer, the MP3 encoder, the YouTube-to-MP3 tool, the video broadcaster and the listener server are all included in the download. A microphone is optional, and no music is bundled — you add your own MP3, WAV, WMA, AAC, M4A or AIFF files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do listeners hear my station?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The app runs its own listener server on port 8000. Listeners on the same network open http://your-pc-ip:8000/ in any browser to hear the stream, vote in polls, send song requests, upload music and join the chat. To reach listeners on the internet, forward the port on your router or run the station on a PC with a public address."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the AI DJ work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AI DJ analyses your music in the background (beat, key, phrase and loudness) and mixes the next song on its own with beat sync, live EQ moves, echo trails and filter sweeps, and runs your advertisement breaks — so the station can keep going all day like full radio automation. An AI LOCK switch on every deck decides which decks the AI DJ may use, so you can keep a deck for your own live mixes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I broadcast live video to YouTube?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The built-in live video broadcast sends a sound-reactive picture to YouTube Live or any RTMP service: your logo, an ON AIR badge, now playing, a 72-band equalizer, orbiting Orthodox crosses and Bible verses that change with the music. You only need your own YouTube stream key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my listeners send requests and chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every station has a listener page with a live player, a music-reactive visualizer, polls, song requests, music uploads, chat and a YouTube-to-MP3 panel. You can also open the web admin from any browser to run decks, the AI DJ, master volumes and the live poll remotely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the app collect my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no account and no cloud service. Settings, music analysis and listener submissions stay on your own PC in the %LOCALAPPDATA%\\OrthodoxRadioCast folder, and the AI features run locally. The listener page contains a link to a third-party 4fund.com donation widget. See the privacy policy for details."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -277,6 +483,7 @@
       <a href="#screenshots">Screenshots</a>
       <a href="#whats-new">What's new</a>
       <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
       <a href="privacy.html">Privacy</a>
       <a class="btn btn-gold btn-sm" href="#download">Download free</a>
     </nav>
@@ -302,7 +509,7 @@
         </ul>
       </div>
       <div class="hero-art">
-        <img src="assets/hero.jpg" alt="Orthodox Radio Cast DJ Edition — logo artwork" width="1920" height="1080">
+        <img src="assets/hero.jpg" alt="Orthodox Radio Cast DJ Edition — logo artwork" width="1920" height="1080" fetchpriority="high" decoding="async">
         <span class="version-tag mono">v1.2.17.0 &middot; Windows 10 / 11 &amp; 8.1</span>
       </div>
     </div>
@@ -396,27 +603,27 @@
       </div>
       <div class="gallery">
         <figure class="shot wide">
-          <img src="assets/video-verses-1.png" alt="Live video picture from Orthodox Radio Cast: dark blue visualizer, equalizer bars, orbiting Orthodox crosses and a Bible verse on the left." class="zoom" loading="lazy">
+          <img src="assets/video-verses-1.png" alt="Live video picture from Orthodox Radio Cast: dark blue visualizer, equalizer bars, orbiting Orthodox crosses and a Bible verse on the left." width="1280" height="720" decoding="async" class="zoom" loading="lazy">
           <figcaption><b>Live video broadcast &middot; Bible verses</b>Verse text with its reference appears left and right of the picture, stays in full view for about two seconds, then fades &mdash; and every verse comes in a new random colour while Orthodox crosses circle the centre and react to the beat.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="assets/sound-studio.png" alt="Master Sound Studio window with Equalizer, Enhancement, 3D + Bass and Dynamics tabs." class="zoom" loading="lazy">
+          <img src="assets/sound-studio.png" alt="Master Sound Studio window with Equalizer, Enhancement, 3D + Bass and Dynamics tabs." width="626" height="733" decoding="async" class="zoom" loading="lazy">
           <figcaption><b>Master Sound Studio</b>Six EQ bands, enhancer, 3D + Bass and Dynamics tabs, presets and AUTO AI music calibration &mdash; applied live to local and on-air sound.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="assets/voice-ad.png" alt="Create voice advertisement window with broadcaster voice, style, speed, pitch, volume, pauses and script." class="zoom" loading="lazy">
+          <img src="assets/voice-ad.png" alt="Create voice advertisement window with broadcaster voice, style, speed, pitch, volume, pauses and script." width="666" height="749" decoding="async" class="zoom" loading="lazy">
           <figcaption><b>Create voice advertisements</b>Pick a broadcaster voice and one of 15 styles, fine-tune speed, pitch, volume and pauses, or start from a ready-made script.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="assets/video-verses-2.png" alt="Second frame of the live video with a verse in a different colour." class="zoom" loading="lazy">
+          <img src="assets/video-verses-2.png" alt="Second frame of the live video with a verse in a different colour." width="1280" height="720" decoding="async" class="zoom" loading="lazy">
           <figcaption><b>Verses in every colour</b>The next verse enters on the other side after the previous one has gone, in a fresh random colour.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="assets/listener-page.png" alt="Listener page with live player, listener poll, song request form and upload form." class="zoom" loading="lazy">
+          <img src="assets/listener-page.png" alt="Listener page with live player, listener poll, song request form and upload form." width="1440" height="900" decoding="async" class="zoom" loading="lazy">
           <figcaption><b>Listener page</b>Live player, music-reactive visualizer, polls, song requests, uploads, chat and YouTube-to-MP3 &mdash; served straight from your PC.</figcaption>
         </figure>
         <figure class="shot wide">
-          <img src="assets/web-admin.png" alt="Web admin sign-in page for remote Station Control." class="zoom" loading="lazy">
+          <img src="assets/web-admin.png" alt="Web admin sign-in page for remote Station Control." width="1440" height="900" decoding="async" class="zoom" loading="lazy">
           <figcaption><b>Web admin &middot; Station Control</b>Sign in from any browser to run decks, AI DJ, master levels and the live poll remotely.</figcaption>
         </figure>
       </div>
@@ -500,6 +707,53 @@
       </div>
     </div>
   </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Frequently asked questions about Orthodox Radio Cast</h2>
+        <p>Quick answers about the free Windows internet radio software, the AI DJ, live video broadcasting and the listener server.</p>
+      </div>
+      <div class="faq">
+        <article class="faq-item">
+          <h3>Is Orthodox Radio Cast DJ Edition free?</h3>
+          <p>Yes. Orthodox Radio Cast DJ Edition is a free download for Windows 10, 11 and 8.1. There is no account, no subscription and no cloud service. You can download the portable ZIP or the Windows 8 installer from this page, or install the app from the Microsoft Store.</p>
+        </article>
+        <article class="faq-item">
+          <h3>What can I do with this internet radio software?</h3>
+          <p>It turns a Windows PC into a complete internet radio station: a four-deck DJ mixer, an automatic AI DJ that mixes on its own, voice advertisements, a master sound processor, a built-in MP3 streaming server with a listener page, and live video broadcasting to YouTube Live with a sound-reactive visualizer and Bible verses.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Which Windows versions are supported?</h3>
+          <p>The portable ZIP and the Microsoft Store version run on Windows 10 (version 1809 or later) and Windows 11, 64-bit. The single-file installer supports Windows 8 and Windows 8.1, 32-bit and 64-bit, and needs .NET Framework 4.5 or newer, which comes with those systems. Windows RT (ARM) is not supported.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Do I need extra software or a separate streaming server?</h3>
+          <p>No. The mixer, the MP3 encoder, the YouTube-to-MP3 tool, the video broadcaster and the listener server are all included in the download. A microphone is optional, and no music is bundled &mdash; you add your own MP3, WAV, WMA, AAC, M4A or AIFF files.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How do listeners hear my station?</h3>
+          <p>The app runs its own listener server on port 8000. Listeners on the same network open <span class="mono">http://your-pc-ip:8000/</span> in any browser to hear the stream, vote in polls, send song requests, upload music and join the chat. To reach listeners on the internet, forward the port on your router or run the station on a PC with a public address.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How does the AI DJ work?</h3>
+          <p>The AI DJ analyses your music in the background (beat, key, phrase and loudness) and mixes the next song on its own with beat sync, live EQ moves, echo trails and filter sweeps, and runs your advertisement breaks &mdash; so the station can keep going all day like full radio automation. An AI LOCK switch on every deck decides which decks the AI DJ may use, so you can keep a deck for your own live mixes.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I broadcast live video to YouTube?</h3>
+          <p>Yes. The built-in live video broadcast sends a sound-reactive picture to YouTube Live or any RTMP service: your logo, an ON AIR badge, now playing, a 72-band equalizer, orbiting Orthodox crosses and Bible verses that change with the music. You only need your own YouTube stream key.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can my listeners send requests and chat?</h3>
+          <p>Yes. Every station has a listener page with a live player, a music-reactive visualizer, polls, song requests, music uploads, chat and a YouTube-to-MP3 panel. You can also open the web admin from any browser to run decks, the AI DJ, master volumes and the live poll remotely.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Does the app collect my data?</h3>
+          <p>No. There is no account and no cloud service. Settings, music analysis and listener submissions stay on your own PC in the <span class="mono">%LOCALAPPDATA%\OrthodoxRadioCast</span> folder, and the AI features run locally. The listener page contains a link to a third-party 4fund.com donation widget. See the <a href="privacy.html">privacy policy</a> for details.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -511,7 +765,9 @@
       </div>
       <div class="foot-links">
         <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/Stanicheff/Ortodox-Radio-Cast">GitHub</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>

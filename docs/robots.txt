@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stanicheff.github.io/Ortodox-Radio-Cast/sitemap.xml
