@@ -215,6 +215,8 @@
     margin-bottom: 26px;
   }
   .store-card b { color: var(--text); }
+  .store-text { flex: 1 1 260px; }
+  .store-card .btn { flex: 0 0 auto; margin-left: auto; }
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 22px; padding: 0; list-style: none; counter-reset: step; }
   .steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; color: #b8c3d8; font-size: 14px; position: relative; }
   .steps li::before {
@@ -255,6 +257,7 @@
     .dl-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
     .dl-card .btn { white-space: normal; align-self: stretch; text-align: center; }
+    .store-card .btn { margin-left: 0; }
     .hero { padding-top: 36px; }
     section { padding-top: 46px; }
   }
@@ -477,7 +480,8 @@
       </div>
       <div class="store-card">
         <span class="pill gold">Microsoft Store</span>
-        <span><b>Orthodox Radio Cast DJ Edition</b> &mdash; version 1.2.17.0 is also prepared for the Microsoft Store on Windows 10 and 11. Search for &ldquo;Orthodox Radio Cast DJ Edition&rdquo; in the Microsoft Store app.</span>
+        <span class="store-text"><b>Orthodox Radio Cast</b> &mdash; the same app is also available on the Microsoft Store for Windows 10 and 11, listed as &ldquo;Orthodox Radio Cast&rdquo;. Install and updates are handled by the Store.</span>
+        <a class="btn btn-ghost btn-sm" href="https://apps.microsoft.com/detail/9P0KKZJHQ748" target="_blank" rel="noopener">View on Microsoft Store</a>
       </div>
       <ol class="steps">
         <li>Extract the whole zip into a folder (or run the Windows 8 installer) and keep all files together, including <b class="mono">NAudio.dll</b> and the <b class="mono">tools</b> and <b class="mono">licenses</b> folders.</li>

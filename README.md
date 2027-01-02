@@ -4,6 +4,8 @@
 
 **Website:** [https://stanicheff.github.io/Ortodox-Radio-Cast/](https://stanicheff.github.io/Ortodox-Radio-Cast/)
 
+**Microsoft Store:** [https://apps.microsoft.com/detail/9P0KKZJHQ748](https://apps.microsoft.com/detail/9P0KKZJHQ748)
+
 ## Download
 
 ### Windows 10 and Windows 11
@@ -18,6 +20,12 @@
 4. If Windows Firewall asks when the listener server starts, allow access so listeners can reach your station (default port 8000).
 
 The mixer, MP3 encoder, YouTube-to-MP3 tool, video broadcaster and listener server are included. No extra software is needed.
+
+### Microsoft Store
+
+**[Orthodox Radio Cast on the Microsoft Store](https://apps.microsoft.com/detail/9P0KKZJHQ748)**
+
+The app is also published on the Microsoft Store for Windows 10 and 11, listed as "Orthodox Radio Cast". Install and updates are handled by the Store.
 
 ### Windows 8 and Windows 8.1
 
